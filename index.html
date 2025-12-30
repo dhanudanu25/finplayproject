@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINPLAY - Platform Edukasi Finansial</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary {
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .quiz-option:hover {
+            transform: translateX(8px);
+            background-color: #f3f4f6;
+        }
+
+        .quiz-option.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+        }
+
+        .quiz-option.wrong {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+
+        .logo-img {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-auto bg-gray-50">
+  <div class="w-full h-full"><!-- Navigation -->
+   <nav class="gradient-bg text-white py-4 px-6 shadow-lg sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <div class="flex items-center space-x-3">
+     <img src="logo-finplay.png" alt="FINPLAY Logo" class="logo-img">
+     <h1 id="site-title" class="text-2xl font-bold">FINPLAY</h1>
+    </div>
+     <div class="flex space-x-8"><a href="#profil" class="nav-link font-medium">Profil</a> <a href="#beranda" class="nav-link font-medium">Beranda</a> <a href="#modul" class="nav-link font-medium">Modul</a> <a href="#kuis" class="nav-link font-medium">Kuis</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="beranda" class="gradient-bg text-white py-20 px-6 w-full">
+    <div class="max-w-6xl mx-auto text-center">
+     <h2 id="hero-headline" class="text-5xl font-bold mb-6 leading-tight">Belajar Fintech &amp; Keuangan dengan Cara Interaktif dan Menyenangkan</h2>
+     <p id="hero-tagline" class="text-xl mb-10 max-w-4xl mx-auto leading-relaxed">FINPLAY adalah platform edukasi finansial digital yang membantu meningkatkan literasi keuangan masyarakat melalui modul pembelajaran, simulasi keuangan, dan game edukatif berbasis teknologi.</p>
+     <div class="flex justify-center space-x-6"><button id="btn-learn" class="btn-primary bg-white text-purple-700 font-bold py-4 px-8 rounded-full text-lg shadow-lg"> ▶️ <span id="cta-learn-text">Mulai Belajar Sekarang</span> </button> <button id="btn-game" class="btn-primary bg-purple-800 text-white font-bold py-4 px-8 rounded-full text-lg border-2 border-white shadow-lg"> 🎮 <span id="cta-game-text">Coba Game Edukasi</span> </button>
+     </div>
+    </div>
+   </section><!-- Profil Section -->
+   <section id="profil" class="py-16 px-6 bg-white w-full">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="flex items-center justify-center gap-4 text-4xl font-bold mb-12 text-gray-800">
+  <span>Tentang FINPLAY</span>
+  <img src="logo-finplay.png" alt="FINPLAY Logo" class="h-14 w-auto">
+</h2>
+     <div class="grid md:grid-cols-3 gap-8">
+      <div class="text-center p-8 rounded-xl bg-gradient-to-br from-purple-50 to-blue-50 card-hover cursor-pointer" onclick="showMissionModal()">
+       <div class="text-5xl mb-4">
+        🎯
+       </div>
+       <h3 class="text-xl font-bold mb-3 text-gray-800">Misi Kami</h3>
+       <p class="text-gray-600">Meningkatkan literasi keuangan masyarakat Indonesia melalui teknologi dan gamifikasi</p>
+       <div class="mt-3 text-purple-600 font-semibold text-sm">
+        Klik untuk detail →
+       </div>
+      </div>
+      <div class="text-center p-8 rounded-xl bg-gradient-to-br from-blue-50 to-purple-50 card-hover cursor-pointer" onclick="showMethodModal()">
+       <div class="text-5xl mb-4">
+        📚
+       </div>
+       <h3 class="text-xl font-bold mb-3 text-gray-800">Metode Belajar</h3>
+       <p class="text-gray-600">Pembelajaran interaktif dengan modul terstruktur dan simulasi praktis</p>
+       <div class="mt-3 text-blue-600 font-semibold text-sm">
+        Klik untuk detail →
+       </div>
+      </div>
+      <div class="text-center p-8 rounded-xl bg-gradient-to-br from-purple-50 to-pink-50 card-hover cursor-pointer" onclick="showGamificationModal()">
+       <div class="text-5xl mb-4">
+        🎮
+       </div>
+       <h3 class="text-xl font-bold mb-3 text-gray-800">Gamifikasi</h3>
+       <p class="text-gray-600">Sistem reward dan achievement untuk motivasi belajar yang lebih baik</p>
+       <div class="mt-3 text-pink-600 font-semibold text-sm">
+        Klik untuk detail →
+       </div>
+      </div>
+      <div class="text-center p-8 rounded-xl bg-gradient-to-br from-green-50 to-teal-50 card-hover cursor-pointer" onclick="showPlatformModal()">
+       <div class="text-5xl mb-4">
+        🌐
+       </div>
+       <h3 class="text-xl font-bold mb-3 text-gray-800">Belajar Bersama Kami di Platform Lain</h3>
+       <p class="text-gray-600">Temukan kami di berbagai platform untuk konten edukasi finansial terbaik</p>
+       <div class="mt-3 text-green-600 font-semibold text-sm">
+        Klik untuk detail →
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Modul Pembelajaran Section -->
+   <section id="modul" class="py-16 px-6 bg-gray-50 w-full">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 id="modules-title" class="text-4xl font-bold text-gray-800 mb-4">⭐ Modul Pembelajaran Fintech</h2>
+      <p class="text-xl text-gray-600">Klik modul untuk melihat tujuan pembelajaran</p>
+     </div><!-- Module List View -->
+     <div id="module-list" class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-xl p-6 shadow-lg card-hover border-l-4 border-purple-600 cursor-pointer" onclick="showModuleDetail(1)">
+       <div class="flex items-start space-x-4">
+        <div class="text-4xl">
+         💡
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold mb-2 text-gray-800">MODUL 1 — Apa Itu Fintech (Financial Technology)</h3>
+         <p class="text-gray-600 text-sm">Memahami konsep dasar dan peran fintech dalam sistem keuangan modern</p>
+         <div class="mt-3 text-purple-600 font-semibold text-sm">
+          Klik untuk detail →
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-lg card-hover border-l-4 border-blue-600 cursor-pointer" onclick="showModuleDetail(2)">
+       <div class="flex items-start space-x-4">
+        <div class="text-4xl">
+         🏢
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold mb-2 text-gray-800">MODUL 2 — Jenis-Jenis Fintech dan Contohnya</h3>
+         <p class="text-gray-600 text-sm">Mengenal berbagai jenis layanan fintech dan penerapannya di Indonesia</p>
+         <div class="mt-3 text-blue-600 font-semibold text-sm">
+          Klik untuk detail →
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-lg card-hover border-l-4 border-green-600 cursor-pointer" onclick="showModuleDetail(3)">
+       <div class="flex items-start space-x-4">
+        <div class="text-4xl">
+         🔒
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold mb-2 text-gray-800">MODUL 3 — Keamanan Digital dan Privasi</h3>
+         <p class="text-gray-600 text-sm">Langkah-langkah perlindungan data pribadi dan keamanan dalam fintech</p>
+         <div class="mt-3 text-green-600 font-semibold text-sm">
+          Klik untuk detail →
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-xl p-6 shadow-lg card-hover border-l-4 border-orange-600 cursor-pointer" onclick="showModuleDetail(4)">
+       <div class="flex items-start space-x-4">
+        <div class="text-4xl">
+         ⚖️
+        </div>
+        <div class="flex-1">
+         <h3 class="text-xl font-bold mb-2 text-gray-800">MODUL 4 — Regulasi dan Perlindungan Konsumen</h3>
+         <p class="text-gray-600 text-sm">Memahami regulasi dan hak konsumen dalam layanan keuangan digital</p>
+         <div class="mt-3 text-orange-600 font-semibold text-sm">
+          Klik untuk detail →
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Module Detail View -->
+     <div id="module-detail" class="hidden"><button onclick="closeModuleDetail()" class="mb-6 flex items-center text-purple-600 hover:text-purple-800 font-semibold"> ← Kembali ke Daftar Modul </button>
+      <div class="bg-white rounded-2xl p-8 shadow-xl">
+       <div class="flex items-center mb-6">
+        <div id="detail-icon" class="text-6xl mr-4"></div>
+        <div>
+         <h3 id="detail-title" class="text-3xl font-bold text-gray-800"></h3>
+        </div>
+       </div>
+       <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-6 border-l-4 border-purple-600 mb-6">
+        <h4 class="text-xl font-bold text-purple-800 mb-4 flex items-center"><span class="text-2xl mr-2">🎯</span> Tujuan Pembelajaran</h4>
+        <p id="detail-objective" class="text-gray-700 leading-relaxed text-lg"></p>
+       </div>
+       <div id="detail-content" class="space-y-6"><!-- Content sections will be dynamically inserted here -->
+       </div>
+       <div class="mt-8 flex justify-center"><button onclick="closeModuleDetail()" class="btn-primary bg-purple-600 text-white font-bold py-3 px-8 rounded-full shadow-lg"> Tutup Modul </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Game/Kuis Section -->
+   <section id="kuis" class="py-16 px-6 bg-white w-full">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12">
+      <h2 id="game-title" class="text-4xl font-bold text-gray-800 mb-2">🎮 KUIS GAME FINPLAY</h2>
+      <p id="game-subtitle" class="text-xl text-gray-600">Tema: Literasi Keuangan &amp; Fintech</p>
+     </div>
+     <div id="quiz-container" class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl p-8 shadow-xl">
+      <div id="quiz-header" class="mb-8">
+       <div class="flex justify-between items-center mb-4"><span class="text-lg font-semibold text-gray-700">Pertanyaan <span id="current-question">1</span> dari <span id="total-questions">5</span></span> <span class="text-lg font-bold text-purple-700">Skor: <span id="score">0</span></span>
+       </div>
+       <div class="w-full bg-gray-200 rounded-full h-3">
+        <div id="progress-bar" class="bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full transition-all duration-500" style="width: 20%"></div>
+       </div>
+      </div>
+      <div id="question-container">
+       <h3 id="question-text" class="text-2xl font-bold text-gray-800 mb-6"></h3>
+       <div id="options-container" class="space-y-4"></div>
+      </div>
+      <div id="result-container" class="hidden text-center">
+       <div class="text-6xl mb-6">
+        🏆
+       </div>
+       <h3 class="text-3xl font-bold text-gray-800 mb-4">Kuis Selesai!</h3>
+       <p class="text-2xl text-purple-700 font-bold mb-6">Skor Akhir: <span id="final-score">0</span>/100</p>
+       <p id="result-message" class="text-xl text-gray-600 mb-8"></p><button id="restart-btn" class="btn-primary bg-purple-600 text-white font-bold py-4 px-8 rounded-full text-lg shadow-lg"> 🔄 Mulai Ulang Kuis </button>
+      </div>
+     </div>
+    </div>
+   </section><!-- Mission Modal -->
+   <div id="mission-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+     <div class="sticky top-0 bg-gradient-to-r from-purple-600 to-blue-600 text-white p-6 rounded-t-2xl">
+      <div class="flex justify-between items-center">
+       <div class="flex items-center space-x-3"><span class="text-4xl">🎯</span>
+        <h3 class="text-2xl font-bold">Misi Kami</h3>
+       </div><button onclick="closeMissionModal()" class="text-white hover:text-gray-200 text-3xl leading-none">×</button>
+      </div>
+     </div>
+     <div class="p-8">
+      <div class="space-y-6 text-gray-700 leading-relaxed text-lg">
+       <p>FINPLAY hadir dengan misi utama untuk meningkatkan tingkat literasi keuangan masyarakat Indonesia di tengah pesatnya perkembangan teknologi digital dan layanan fintech. Rendahnya pemahaman masyarakat mengenai pengelolaan keuangan, risiko layanan keuangan digital, serta hak dan kewajiban sebagai konsumen menjadi latar belakang utama dikembangkannya platform ini.</p>
+       <p>Melalui FINPLAY, pengguna diharapkan tidak hanya memahami konsep dasar keuangan dan fintech, tetapi juga mampu membangun pola pikir finansial yang sehat dan bertanggung jawab. Dengan memanfaatkan teknologi digital dan pendekatan gamifikasi, FINPLAY berupaya menjembatani kesenjangan literasi keuangan antar kelompok masyarakat, mulai dari pelajar, mahasiswa, profesional muda, hingga pelaku UMKM.</p>
+       <p>FINPLAY berkomitmen untuk menjadi media edukasi finansial yang inklusif, mudah diakses, serta relevan dengan kebutuhan masyarakat di era ekonomi digital.</p>
+      </div>
+      <div class="mt-8 flex justify-center"><button onclick="closeMissionModal()" class="btn-primary bg-purple-600 text-white font-bold py-3 px-8 rounded-full shadow-lg"> Tutup </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Method Modal -->
+   <div id="method-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+     <div class="sticky top-0 bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 rounded-t-2xl">
+      <div class="flex justify-between items-center">
+       <div class="flex items-center space-x-3"><span class="text-4xl">📚</span>
+        <h3 class="text-2xl font-bold">Metode Belajar</h3>
+       </div><button onclick="closeMethodModal()" class="text-white hover:text-gray-200 text-3xl leading-none">×</button>
+      </div>
+     </div>
+     <div class="p-8">
+      <div class="space-y-6 text-gray-700 leading-relaxed text-lg">
+       <p>FINPLAY menerapkan metode pembelajaran yang terstruktur, interaktif, dan berbasis pengalaman pengguna. Materi pembelajaran disusun secara sistematis dalam bentuk modul yang saling terhubung, dimulai dari pengenalan konsep dasar fintech hingga pemahaman aspek keamanan digital dan regulasi.</p>
+       <p>Setiap modul disajikan dengan bahasa yang sederhana namun informatif, dilengkapi dengan contoh kasus nyata, simulasi keuangan, serta latihan interaktif. Pendekatan ini bertujuan agar pengguna tidak hanya memahami teori secara konseptual, tetapi juga mampu mengaplikasikan pengetahuan tersebut dalam situasi keuangan sehari-hari.</p>
+       <p>Metode belajar FINPLAY menekankan prinsip <strong>learning by doing</strong>, di mana pengguna belajar melalui praktik langsung, refleksi dari hasil simulasi, dan evaluasi pemahaman melalui kuis serta tantangan edukatif.</p>
+      </div>
+      <div class="mt-8 flex justify-center"><button onclick="closeMethodModal()" class="btn-primary bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg"> Tutup </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Gamification Modal -->
+   <div id="gamification-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+     <div class="sticky top-0 bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-t-2xl">
+      <div class="flex justify-between items-center">
+       <div class="flex items-center space-x-3"><span class="text-4xl">🎮</span>
+        <h3 class="text-2xl font-bold">Gamifikasi</h3>
+       </div><button onclick="closeGamificationModal()" class="text-white hover:text-gray-200 text-3xl leading-none">×</button>
+      </div>
+     </div>
+     <div class="p-8">
+      <div class="space-y-6 text-gray-700 leading-relaxed text-lg">
+       <p>FINPLAY mengintegrasikan unsur gamifikasi sebagai strategi utama untuk meningkatkan keterlibatan dan motivasi belajar pengguna. Gamifikasi diterapkan melalui sistem poin, skor, level, dan pencapaian (achievement) yang diberikan berdasarkan aktivitas belajar dan performa pengguna dalam menyelesaikan modul maupun permainan edukatif.</p>
+       <p>Dengan adanya elemen permainan, proses pembelajaran tidak lagi terasa monoton atau membosankan, melainkan menjadi pengalaman yang menyenangkan dan menantang. Setiap keputusan yang diambil pengguna dalam game edukasi mencerminkan situasi keuangan nyata, sehingga pengguna dapat belajar dari konsekuensi pilihan yang dibuat.</p>
+       <p>Gamifikasi dalam FINPLAY tidak hanya bertujuan untuk hiburan, tetapi juga dirancang sebagai sarana pembentukan perilaku finansial yang lebih bijak, disiplin, dan bertanggung jawab.</p>
+      </div>
+      <div class="mt-8 flex justify-center"><button onclick="closeGamificationModal()" class="btn-primary bg-pink-600 text-white font-bold py-3 px-8 rounded-full shadow-lg"> Tutup </button>
+      </div>
+     </div>
+    </div>
+    </div><!-- Platform Modal -->
+    <!-- ================= INFOGRAFIS MODAL ================= -->
+<div
+  id="infografisModal"
+  class="hidden fixed inset-0 bg-black bg-opacity-70 z-[60] flex items-center justify-center"
+>
+  <div class="relative max-w-5xl w-full mx-4">
+    <button
+      onclick="closeInfografis()"
+      class="absolute -top-4 -right-4 bg-white text-black rounded-full w-8 h-8 flex items-center justify-center font-bold shadow"
+    >
+      ✕
+    </button>
+
+    <img
+      src="./infografis.png"
+      alt="Infografis Fintech"
+      class="w-full max-h-[90vh] object-contain rounded-lg shadow-lg bg-white"
+    />
+  </div>
+</div>
+<!-- ================= END INFOGRAFIS MODAL ================= -->
+
+   <div id="platform-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+     <div class="sticky top-0 bg-gradient-to-r from-green-600 to-teal-600 text-white p-6 rounded-t-2xl">
+      <div class="flex justify-between items-center">
+       <div class="flex items-center space-x-3"><span class="text-4xl">🌐</span>
+        <h3 class="text-2xl font-bold">Belajar Bersama Kami di Platform Lain</h3>
+       </div><button onclick="closePlatformModal()" class="text-white hover:text-gray-200 text-3xl leading-none">×</button>
+      </div>
+     </div>
+     <div class="p-8">
+      <div class="space-y-6">
+       <p class="text-gray-700 leading-relaxed text-lg">FINPLAY tidak hanya hadir di platform ini! Kami juga aktif di platform edukasi seperti artikel untuk memberikan konten literasi keuangan yang berkualitas.</p>
+       <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-6 border-l-4 border-blue-600">
+         <div class="flex items-center mb-3"><span class="text-4xl mr-3">📄</span>
+          <h4 class="text-xl font-bold text-blue-800">Artikel</h4>
+         </div>
+         <p class="text-gray-700 mb-3">Baca artikel mendalam tentang literasi keuangan</p>
+         <a 
+  href="https://www.kompasiana.com/bintangharsya/6952a11a34777c189d0cca43/fenomena-kemudahan-fintech-dan-regulasi-keamanan-digital-studi-kasus-fenomena-galbay-dari-fitur-paylater-di-indonesia"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="text-blue-600 font-semibold hover:underline hover:text-blue-800 transition"
+>
+  Konten Edukasi Tertulis →
+</a>
+
+        </div>
+        <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-xl p-6 border-l-4 border-pink-600">
+         <div class="flex items-center mb-3"><span class="text-4xl mr-3">📊</span>
+          <h4 class="text-xl font-bold text-pink-800">Infografis</h4>
+         </div>
+         <p class="text-gray-700 mb-3">Memahami konsep keuangan dan fintech dengan cepat</p>
+         <button
+  onclick="openInfografis()"
+  class="text-pink-600 font-semibold hover:underline hover:text-pink-800 transition"
+>
+  Pembelajaran Visual →
+</button>
+
+        </div>
+        <div class="bg-gradient-to-br from-red-50 to-red-100 rounded-xl p-6 border-l-4 border-red-600">
+  <div class="flex items-center mb-3">
+    <span class="text-4xl mr-3">▶️</span>
+    <h4 class="text-xl font-bold text-red-800">YouTube</h4>
+  </div>
+
+  <p class="text-gray-700 mb-3">
+    Tonton video edukasi fintech dan literasi keuangan secara visual
+  </p>
+
+  <a
+    href="https://youtu.be/FAA4I5cv0KY"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="text-red-600 font-semibold hover:underline hover:text-red-800 transition"
+  >
+    Tonton Video Edukasi →
+  </a>
+</div>
+
+       </div>
+      </div>
+      <div class="mt-8 flex justify-center"><button onclick="closePlatformModal()" class="btn-primary bg-green-600 text-white font-bold py-3 px-8 rounded-full shadow-lg"> Tutup </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="gradient-bg text-white py-8 px-6 w-full">
+    <div class="max-w-6xl mx-auto text-center">
+     <p id="footer-text" class="text-lg">© 2025 FINPLAY – Literasi Finansial Interaktif.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+        const defaultConfig = {
+            site_title: "FINPLAY",
+            hero_headline: "Belajar Fintech & Keuangan dengan Cara Interaktif dan Menyenangkan",
+            hero_tagline: "FINPLAY adalah platform edukasi finansial digital yang membantu meningkatkan literasi keuangan masyarakat melalui modul pembelajaran, simulasi keuangan, dan game edukatif berbasis teknologi.",
+            cta_learn: "Mulai Belajar Sekarang",
+            cta_game: "Coba Game Edukasi",
+            modules_title: "⭐ Modul Pembelajaran Fintech",
+            game_title: "🎮 KUIS GAME FINPLAY",
+            game_subtitle: "Tema: Literasi Keuangan & Fintech",
+            footer_text: "© 2025 FINPLAY – Literasi Finansial Interaktif."
+        };
+
+        const moduleData = [
+            {
+                id: 1,
+                icon: "💡",
+                title: "MODUL 1 — Apa Itu Fintech (Financial Technology)",
+                objective: "Setelah mempelajari modul ini, pengguna diharapkan mampu memahami konsep dasar Financial Technology (Fintech), mengetahui latar belakang kemunculannya, serta memahami peran dan manfaat fintech dalam sistem keuangan modern dan kehidupan sehari-hari.",
+                content: [
+                    {
+                        subtitle: "Pengertian Fintech",
+                        text: "Financial Technology atau yang lebih dikenal dengan istilah fintech merupakan inovasi di bidang jasa keuangan yang memanfaatkan perkembangan teknologi digital untuk menciptakan layanan keuangan yang lebih efisien, cepat, mudah diakses, dan terjangkau. Fintech menggabungkan sistem keuangan dengan teknologi seperti aplikasi berbasis mobile, internet, komputasi awan (cloud computing), kecerdasan buatan (Artificial Intelligence), big data, dan teknologi blockchain.\n\nFintech tidak hanya berfokus pada kemudahan transaksi, tetapi juga bertujuan untuk meningkatkan inklusi keuangan dengan memberikan akses layanan keuangan kepada masyarakat yang sebelumnya sulit dijangkau oleh lembaga keuangan konvensional."
+                    },
+                    {
+                        subtitle: "Latar Belakang Perkembangan Fintech",
+                        text: "Sebelum berkembangnya fintech, layanan keuangan bersifat konvensional dan cenderung memiliki banyak keterbatasan. Proses transaksi memerlukan kehadiran fisik di kantor bank, waktu pelayanan yang lama, serta persyaratan administratif yang rumit. Kondisi ini menyebabkan sebagian masyarakat, terutama di daerah terpencil dan pelaku UMKM, sulit mengakses layanan keuangan formal.\n\nPerkembangan teknologi digital, meningkatnya penggunaan smartphone, serta kebutuhan masyarakat akan layanan keuangan yang cepat dan fleksibel mendorong lahirnya fintech sebagai solusi alternatif. Selain itu, krisis keuangan global tahun 2008 juga menjadi momentum penting bagi munculnya berbagai inovasi fintech di seluruh dunia."
+                    },
+                    {
+                        subtitle: "Peran Fintech dalam Kehidupan Sehari-hari",
+                        text: "Fintech telah menjadi bagian dari kehidupan masyarakat modern. Berbagai aktivitas keuangan kini dapat dilakukan secara digital, seperti pembayaran non-tunai, transfer dana, investasi, pinjaman online, hingga pengelolaan keuangan pribadi. Kehadiran fintech membantu masyarakat melakukan transaksi kapan saja dan di mana saja dengan lebih aman dan efisien."
+                    },
+                    {
+                        subtitle: "Manfaat Fintech",
+                        text: "Beberapa manfaat utama fintech antara lain meningkatkan inklusi keuangan, mengurangi biaya transaksi, mempercepat proses layanan keuangan, mendukung pertumbuhan UMKM, serta mendorong terciptanya ekosistem ekonomi digital yang berkelanjutan."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                icon: "🏢",
+                title: "MODUL 2 — Jenis-Jenis Fintech dan Contohnya",
+                objective: "Pengguna mampu mengidentifikasi berbagai jenis fintech yang berkembang saat ini, memahami fungsi masing-masing layanan, serta mengetahui contoh penerapannya di Indonesia beserta manfaat dan risikonya.",
+                content: [
+                    {
+                        subtitle: "1. Digital Payment",
+                        text: "Digital payment merupakan layanan pembayaran non-tunai yang menggunakan teknologi digital sebagai media transaksi. Layanan ini memungkinkan pengguna melakukan pembayaran secara cepat dan praktis tanpa perlu menggunakan uang tunai.\n\nContoh digital payment di Indonesia meliputi dompet digital seperti GoPay, OVO, DANA, dan ShopeePay, serta sistem pembayaran nasional seperti QRIS dan BI-Fast. Digital payment berperan penting dalam mendukung gerakan cashless society dan mempermudah transaksi bagi pelaku UMKM."
+                    },
+                    {
+                        subtitle: "2. Peer-to-Peer (P2P) Lending dan Crowdfunding",
+                        text: "P2P lending adalah layanan fintech yang mempertemukan pihak yang membutuhkan dana dengan pihak yang memiliki dana secara langsung melalui platform digital. Sementara itu, crowdfunding memungkinkan penggalangan dana untuk berbagai keperluan, termasuk pendanaan usaha dan proyek kreatif.\n\nContoh P2P lending di Indonesia antara lain Investree, KoinWorks, dan Amartha. Meskipun menawarkan kemudahan akses pembiayaan, layanan ini juga memiliki risiko seperti gagal bayar dan penyalahgunaan data apabila tidak digunakan secara bijak."
+                    },
+                    {
+                        subtitle: "3. Wealth Management dan Investment",
+                        text: "Fintech di bidang pengelolaan investasi menyediakan platform digital yang memudahkan masyarakat berinvestasi dengan modal kecil. Layanan ini biasanya dilengkapi dengan fitur edukasi dan rekomendasi portofolio yang sesuai dengan profil risiko pengguna.\n\nContohnya adalah Bibit, Ajaib, dan Bareksa yang memungkinkan pengguna berinvestasi pada reksadana dan saham secara online."
+                    },
+                    {
+                        subtitle: "4. Insurtech",
+                        text: "Insurtech merupakan inovasi fintech di bidang asuransi yang bertujuan meningkatkan efisiensi layanan, mulai dari pembelian polis hingga proses klaim. Insurtech membuat layanan asuransi lebih transparan dan mudah dipahami oleh masyarakat."
+                    },
+                    {
+                        subtitle: "5. Blockchain dan Cryptocurrency",
+                        text: "Blockchain adalah teknologi pencatatan data terdesentralisasi yang aman dan transparan. Teknologi ini digunakan dalam aset kripto seperti Bitcoin dan Ethereum. Di Indonesia, perdagangan aset kripto dilakukan melalui platform yang terdaftar secara resmi.\n\nNamun, pengguna perlu memahami bahwa cryptocurrency memiliki tingkat volatilitas yang tinggi dan lebih cocok digunakan sebagai instrumen investasi, bukan alat pembayaran."
+                    },
+                    {
+                        subtitle: "6. Regulatory Technology (RegTech)",
+                        text: "RegTech adalah teknologi yang membantu institusi keuangan dan fintech mematuhi regulasi yang berlaku. RegTech berperan dalam deteksi penipuan, pengelolaan risiko, serta pelaporan kepatuhan secara otomatis."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                icon: "🔒",
+                title: "MODUL 3 — Keamanan Digital dan Privasi",
+                objective: "Setelah mempelajari modul ini, pengguna diharapkan mampu memahami pentingnya keamanan digital dalam penggunaan layanan fintech, mengenali berbagai bentuk ancaman kejahatan siber, serta menerapkan langkah-langkah perlindungan data pribadi dan keuangan secara bertanggung jawab.",
+                content: [
+                    {
+                        subtitle: "Pendahuluan",
+                        text: "Seiring dengan meningkatnya penggunaan layanan keuangan digital, risiko keamanan dan pelanggaran privasi juga semakin tinggi. Transaksi keuangan yang dilakukan secara online melibatkan data pribadi dan data keuangan yang bersifat sensitif. Oleh karena itu, keamanan digital dan perlindungan privasi menjadi aspek krusial dalam ekosistem fintech.\n\nKurangnya literasi keamanan digital dapat menyebabkan pengguna menjadi korban penipuan, pencurian identitas, kebocoran data, hingga kerugian finansial yang besar. Modul ini bertujuan untuk membekali pengguna FINPLAY agar dapat menggunakan layanan fintech secara aman dan bijak."
+                    },
+                    {
+                        subtitle: "Ancaman Keamanan Digital dalam Fintech",
+                        text: "1. Phishing dan Penipuan Online\nPhishing merupakan metode penipuan dengan cara memancing korban agar memberikan data pribadi seperti PIN, OTP, kata sandi, atau informasi kartu pembayaran melalui pesan palsu, email, atau tautan tiruan yang menyerupai layanan resmi.\n\n2. Kebocoran dan Penyalahgunaan Data\nData pribadi seperti nomor KTP, nomor rekening, dan informasi biometrik memiliki nilai ekonomi tinggi. Jika sistem keamanan lemah atau pengguna ceroboh, data tersebut dapat disalahgunakan untuk tindakan kriminal seperti pencurian identitas.\n\n3. Malware dan Peretasan Sistem\nMalware adalah perangkat lunak berbahaya yang dapat mencuri data atau merusak sistem. Peretasan dapat terjadi melalui aplikasi tidak resmi, jaringan Wi-Fi publik, atau perangkat yang tidak dilindungi.\n\n4. Fintech Ilegal\nFintech ilegal sering menawarkan pinjaman cepat dengan bunga tidak wajar dan menggunakan data pengguna sebagai alat intimidasi. Kurangnya izin resmi menjadi ciri utama fintech ilegal."
+                    },
+                    {
+                        subtitle: "Data Pribadi yang Wajib Dilindungi",
+                        text: "Pengguna harus memahami bahwa data berikut bersifat rahasia dan tidak boleh dibagikan kepada pihak mana pun:\n\n• Nomor Induk Kependudukan (KTP)\n• Nomor rekening dan kartu pembayaran\n• PIN, OTP, dan kata sandi akun\n• Data biometrik (sidik jari, pengenalan wajah)\n• Informasi perangkat dan lokasi"
+                    },
+                    {
+                        subtitle: "Prinsip Dasar Keamanan Digital",
+                        text: "Untuk meminimalkan risiko kejahatan digital, pengguna disarankan menerapkan prinsip berikut:\n\n• Menggunakan kata sandi yang kuat dan unik\n• Mengaktifkan autentikasi dua faktor (Two-Factor Authentication)\n• Tidak membagikan OTP atau PIN kepada siapa pun\n• Mengunduh aplikasi hanya dari sumber resmi\n• Memeriksa izin aplikasi secara berkala\n• Menghindari akses transaksi keuangan melalui jaringan publik"
+                    },
+                    {
+                        subtitle: "Peran Teknologi dalam Keamanan Fintech",
+                        text: "Layanan fintech menggunakan berbagai teknologi untuk menjaga keamanan pengguna, antara lain:\n\n• Enkripsi data untuk melindungi informasi transaksi\n• Biometrik untuk autentikasi pengguna\n• Artificial Intelligence (AI) untuk mendeteksi aktivitas mencurigakan\n• Blockchain untuk transparansi dan pencatatan transaksi yang tidak dapat diubah"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                icon: "⚖️",
+                title: "MODUL 4 — Regulasi dan Perlindungan Konsumen",
+                objective: "Setelah mempelajari modul ini, pengguna diharapkan mampu memahami peran regulasi dalam industri fintech, mengenali lembaga pengawas yang berwenang, serta mengetahui hak dan kewajiban sebagai konsumen layanan keuangan digital.",
+                content: [
+                    {
+                        subtitle: "Pendahuluan",
+                        text: "Industri fintech berkembang sangat pesat dan membawa banyak manfaat bagi masyarakat. Namun, perkembangan ini juga menimbulkan berbagai risiko apabila tidak diimbangi dengan regulasi dan perlindungan konsumen yang memadai. Oleh karena itu, pemerintah melalui berbagai lembaga pengawas menetapkan regulasi untuk menjaga stabilitas sistem keuangan dan melindungi konsumen."
+                    },
+                    {
+                        subtitle: "Regulator Fintech di Indonesia",
+                        text: "1. Otoritas Jasa Keuangan (OJK)\nOJK bertugas mengawasi fintech di sektor jasa keuangan seperti P2P lending, investasi digital, dan equity crowdfunding. OJK memastikan penyelenggara fintech mematuhi prinsip transparansi, perlindungan konsumen, serta manajemen risiko.\n\n2. Bank Indonesia (BI)\nBank Indonesia berwenang mengatur dan mengawasi sistem pembayaran digital, termasuk QRIS, BI-Fast, dan dompet digital. BI menjaga kelancaran sistem pembayaran nasional.\n\n3. Kementerian Komunikasi dan Informatika (Kominfo)\nKominfo berperan dalam pengawasan infrastruktur digital, perlindungan data pribadi, serta pemblokiran platform fintech ilegal."
+                    },
+                    {
+                        subtitle: "Dasar Perlindungan Konsumen di Indonesia",
+                        text: "• Resolusi PBB No.39/248(1985)\nHak konsumen atas keamanan dan informasi\n\n• UU No.8 tahun 1999 (UUPK)\nMelindungi kepentingan konsumen dan menyeimbangkan posisi dengan pelaku usaha.\n\nRegulasi ini bertujuan untuk menciptakan ekosistem fintech yang aman, transparan, dan bertanggung jawab."
+                    },
+                    {
+                        subtitle: "Hak dan Kewajiban Konsumen",
+                        text: "Sebagai pengguna layanan fintech, konsumen memiliki hak antara lain:\n\n• Mendapatkan informasi yang jelas dan transparan\n• Perlindungan atas data pribadi\n• Mengajukan pengaduan dan penyelesaian sengketa\n• Mendapatkan perlakuan yang adil\n\nDi sisi lain, konsumen juga memiliki kewajiban untuk menggunakan layanan sesuai ketentuan dan menjaga kerahasiaan data pribadi."
+                    }
+                ]
+            }
+        ];
+
+        function showModuleDetail(moduleId) {
+            const module = moduleData.find(m => m.id === moduleId);
+            if (!module) return;
+
+            document.getElementById('detail-icon').textContent = module.icon;
+            document.getElementById('detail-title').textContent = module.title;
+            document.getElementById('detail-objective').textContent = module.objective;
+
+            const contentContainer = document.getElementById('detail-content');
+            contentContainer.innerHTML = '';
+
+            if (module.content && module.content.length > 0) {
+                const contentHeader = document.createElement('div');
+                contentHeader.className = 'mb-4';
+                contentHeader.innerHTML = '<h4 class="text-2xl font-bold text-gray-800 flex items-center"><span class="text-2xl mr-2">📚</span>Materi Pembelajaran</h4>';
+                contentContainer.appendChild(contentHeader);
+
+                module.content.forEach((section, index) => {
+                    const sectionDiv = document.createElement('div');
+                    sectionDiv.className = 'bg-gray-50 rounded-xl p-6 border-l-4 border-blue-400';
+
+                    const subtitle = document.createElement('h5');
+                    subtitle.className = 'text-xl font-bold text-blue-800 mb-3';
+                    subtitle.textContent = section.subtitle;
+
+                    const textContent = document.createElement('p');
+                    textContent.className = 'text-gray-700 leading-relaxed whitespace-pre-line';
+                    textContent.textContent = section.text;
+
+                    sectionDiv.appendChild(subtitle);
+                    sectionDiv.appendChild(textContent);
+                    contentContainer.appendChild(sectionDiv);
+                });
+            }
+
+            document.getElementById('module-list').classList.add('hidden');
+            document.getElementById('module-detail').classList.remove('hidden');
+
+            document.getElementById('modul').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModuleDetail() {
+            document.getElementById('module-list').classList.remove('hidden');
+            document.getElementById('module-detail').classList.add('hidden');
+
+            document.getElementById('modul').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showMissionModal() {
+            document.getElementById('mission-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMissionModal() {
+            document.getElementById('mission-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showMethodModal() {
+            document.getElementById('method-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMethodModal() {
+            document.getElementById('method-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showGamificationModal() {
+            document.getElementById('gamification-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGamificationModal() {
+            document.getElementById('gamification-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showPlatformModal() {
+            document.getElementById('platform-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePlatformModal() {
+            document.getElementById('platform-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        const quizData = [
+            {
+                question: "Apa yang dimaksud dengan Financial Technology (Fintech)?",
+                options: [
+                    "Inovasi keuangan yang memanfaatkan teknologi digital",
+                    "Sistem perbankan konvensional",
+                    "Investasi saham jangka panjang",
+                    "Sistem perdagangan internasional"
+                ],
+                correct: 0
+            },
+            {
+                question: "Tujuan utama pengembangan fintech adalah…",
+                options: [
+                    "Menggantikan seluruh peran bank",
+                    "Meningkatkan bunga pinjaman",
+                    "Mempermudah dan mempercepat layanan keuangan",
+                    "Membatasi akses keuangan"
+                ],
+                correct: 2
+            },
+            {
+                question: "Contoh fintech digital payment di Indonesia adalah…",
+                options: [
+                    "Bibit dan Ajaib",
+                    "GoPay, OVO, dan DANA",
+                    "Investree dan KoinWorks",
+                    "Indodax"
+                ],
+                correct: 1
+            },
+            {
+                question: "Fintech yang mempertemukan pemberi pinjaman dan peminjam tanpa bank disebut…",
+                options: [
+                    "Insurtech",
+                    "Wealth Management",
+                    "Regtech",
+                    "Peer-to-Peer Lending"
+                ],
+                correct: 3
+            },
+            {
+                question: "Manfaat utama fintech bagi UMKM adalah…",
+                options: [
+                    "Memperluas akses pembiayaan dan transaksi",
+                    "Menambah biaya operasional",
+                    "Membatasi penjualan",
+                    "Mengurangi inovasi usaha"
+                ],
+                correct: 0
+            },
+            {
+                question: "Risiko utama dalam penggunaan fintech adalah…",
+                options: [
+                    "Proses lambat",
+                    "Biaya tinggi",
+                    "Kebocoran data dan penipuan digital",
+                    "Keterbatasan akses internet"
+                ],
+                correct: 2
+            },
+            {
+                question: "Literasi keuangan digital berarti…",
+                options: [
+                    "Kemampuan membuat aplikasi fintech",
+                    "Kemampuan memahami dan menggunakan layanan keuangan digital secara bijak",
+                    "Kemampuan berutang",
+                    "Kemampuan berdagang saham"
+                ],
+                correct: 1
+            },
+            {
+                question: "Salah satu manfaat literasi keuangan digital adalah…",
+                options: [
+                    "Menghindari penipuan keuangan",
+                    "Menambah risiko finansial",
+                    "Mengabaikan keamanan data",
+                    "Menggunakan semua layanan fintech"
+                ],
+                correct: 0
+            },
+            {
+                question: "Inklusi keuangan digital bertujuan untuk…",
+                options: [
+                    "Mengurangi jumlah pengguna fintech",
+                    "Menghapus uang tunai",
+                    "Memberikan akses layanan keuangan secara merata",
+                    "Membatasi UMKM"
+                ],
+                correct: 2
+            },
+            {
+                question: "Contoh penerapan inklusi keuangan digital di Indonesia adalah…",
+                options: [
+                    "Deposito",
+                    "Obligasi",
+                    "Saham",
+                    "QRIS"
+                ],
+                correct: 3
+            },
+            {
+                question: "Regulator utama fintech pinjaman dan investasi di Indonesia adalah…",
+                options: [
+                    "Bank Indonesia",
+                    "Otoritas Jasa Keuangan (OJK)",
+                    "Kominfo",
+                    "BPS"
+                ],
+                correct: 1
+            },
+            {
+                question: "Fungsi utama KYC (Know Your Customer) adalah…",
+                options: [
+                    "Mengenali identitas pengguna",
+                    "Menarik pajak",
+                    "Menghapus akun",
+                    "Meningkatkan keuntungan fintech"
+                ],
+                correct: 0
+            },
+            {
+                question: "AML (Anti Money Laundering) bertujuan untuk mencegah…",
+                options: [
+                    "Investasi digital",
+                    "Transaksi fintech",
+                    "Pencucian uang dan pendanaan terorisme",
+                    "Pembayaran non-tunai"
+                ],
+                correct: 2
+            },
+            {
+                question: "Sifat utama teknologi blockchain adalah…",
+                options: [
+                    "Terpusat",
+                    "Mudah diubah",
+                    "Offline",
+                    "Data bersifat permanen dan transparan"
+                ],
+                correct: 3
+            },
+            {
+                question: "Cryptocurrency lebih cocok digunakan sebagai…",
+                options: [
+                    "Mata uang resmi negara",
+                    "Komoditas investasi",
+                    "Alat pembayaran utama",
+                    "Tabungan bank"
+                ],
+                correct: 1
+            },
+            {
+                question: "Fintech Regtech berfokus pada…",
+                options: [
+                    "Pembayaran digital",
+                    "Pinjaman online",
+                    "Kepatuhan hukum dan pengawasan risiko",
+                    "Asuransi digital"
+                ],
+                correct: 2
+            },
+            {
+                question: "Perdagangan melalui sistem elektronik diatur dalam…",
+                options: [
+                    "PMSE",
+                    "KUHP",
+                    "UU Perbankan",
+                    "UU Pajak"
+                ],
+                correct: 0
+            },
+            {
+                question: "Undang-Undang Perlindungan Konsumen bertujuan untuk…",
+                options: [
+                    "Meningkatkan keuntungan fintech",
+                    "Membatasi konsumen",
+                    "Memberikan kepastian hukum dan perlindungan bagi konsumen",
+                    "Mengurangi inovasi digital"
+                ],
+                correct: 2
+            },
+            {
+                question: "Fintech ilegal biasanya memiliki ciri…",
+                options: [
+                    "Terdaftar OJK",
+                    "Transparan",
+                    "Sistem keamanan tinggi",
+                    "Bunga tidak wajar dan intimidasi"
+                ],
+                correct: 3
+            },
+            {
+                question: "Sikap bijak dalam menggunakan fintech adalah…",
+                options: [
+                    "Menggunakan semua aplikasi fintech",
+                    "Berutang tanpa perhitungan",
+                    "Mengabaikan risiko",
+                    "Menggunakan fintech legal dan memahami risikonya"
+                ],
+                correct: 3
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizData.length) {
+                showResults();
+                return;
+            }
+
+            answered = false;
+            const question = quizData[currentQuestionIndex];
+
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = quizData.length;
+            document.getElementById('question-text').textContent = question.question;
+
+            const progress = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option bg-white p-4 rounded-lg border-2 border-gray-200';
+                optionDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="font-bold text-purple-600 mr-3">${String.fromCharCode(65 + index)}.</span>
+                        <span class="text-gray-800">${option}</span>
+                    </div>
+                `;
+                optionDiv.onclick = () => selectAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+
+            answered = true;
+            const question = quizData[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('correct');
+                score += 5;
+                document.getElementById('score').textContent = score;
+            } else {
+                options[selectedIndex].classList.add('wrong');
+                options[question.correct].classList.add('correct');
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                loadQuestion();
+            }, 1500);
+        }
+
+        function showResults() {
+            document.getElementById('question-container').classList.add('hidden');
+            document.getElementById('result-container').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+
+            let message = '';
+            if (score >= 80) {
+                message = 'Luar biasa! Anda memiliki pemahaman yang sangat baik tentang literasi keuangan! 🌟';
+            } else if (score >= 60) {
+                message = 'Bagus! Terus tingkatkan pengetahuan keuangan Anda! 👍';
+            } else {
+                message = 'Jangan menyerah! Pelajari lebih lanjut modul pembelajaran kami! 💪';
+            }
+            document.getElementById('result-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            loadQuestion();
+        }
+
+        document.getElementById('btn-learn').addEventListener('click', () => {
+            document.getElementById('modul').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('btn-game').addEventListener('click', () => {
+            document.getElementById('kuis').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+
+        async function onConfigChange(config) {
+            document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('hero-headline').textContent = config.hero_headline || defaultConfig.hero_headline;
+            document.getElementById('hero-tagline').textContent = config.hero_tagline || defaultConfig.hero_tagline;
+            document.getElementById('cta-learn-text').textContent = config.cta_learn || defaultConfig.cta_learn;
+            document.getElementById('cta-game-text').textContent = config.cta_game || defaultConfig.cta_game;
+            document.getElementById('modules-title').textContent = config.modules_title || defaultConfig.modules_title;
+            document.getElementById('game-title').textContent = config.game_title || defaultConfig.game_title;
+            document.getElementById('game-subtitle').textContent = config.game_subtitle || defaultConfig.game_subtitle;
+            document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title", config.site_title || defaultConfig.site_title],
+                ["hero_headline", config.hero_headline || defaultConfig.hero_headline],
+                ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+                ["cta_learn", config.cta_learn || defaultConfig.cta_learn],
+                ["cta_game", config.cta_game || defaultConfig.cta_game],
+                ["modules_title", config.modules_title || defaultConfig.modules_title],
+                ["game_title", config.game_title || defaultConfig.game_title],
+                ["game_subtitle", config.game_subtitle || defaultConfig.game_subtitle],
+                ["footer_text", config.footer_text || defaultConfig.footer_text]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // ================= INFOGRAFIS MODAL =================
+function openInfografis() {
+  const modal = document.getElementById('infografisModal')
+  modal.classList.remove('hidden')
+  modal.classList.add('flex')
+  document.body.style.overflow = 'hidden'
+}
+
+function closeInfografis() {
+  const modal = document.getElementById('infografisModal')
+  modal.classList.add('hidden')
+  modal.classList.remove('flex')
+  document.body.style.overflow = 'auto'
+}
+// ================= END INFOGRAFIS MODAL =================
+
+        loadQuestion();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b5b4c09f766fd9c',t:'MTc2NzAzMjI3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
